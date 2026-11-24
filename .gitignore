@@ -1,0 +1,41 @@
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python bytecode, virtual environments, package builds and analysis caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Local test, coverage and browser output
+node_modules/
+.nyc_output/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+test-output/
+test-results/
+playwright-report/
+offline-browser*.json
+junit.xml
+*.log
+
+# Local credentials and private project records
+.env
+.env.local
+.env.*.local
