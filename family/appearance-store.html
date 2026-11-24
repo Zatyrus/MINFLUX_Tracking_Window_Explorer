@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Offline appearance preferences</title>
+<script>
+(() => {
+  'use strict';
+  if (location.protocol !== 'file:' || window.parent === window) return;
+  window.addEventListener('message', function connect(event) {
+    if (event.source !== window.parent || !['null','file://'].includes(event.origin) ||
+        event.data?.type !== 'minflux-appearance' || event.ports.length !== 1 ||
+        !['tracking','geometry','multinomial'].includes(event.data.app)) return;
+    window.removeEventListener('message', connect);
+    const key = 'minflux.offline.appearance.' + event.data.app;
+    const port = event.ports[0];
+    function valid(value) {
+      return typeof value?.dark === 'boolean' && typeof value.cb === 'boolean' &&
+        Number.isFinite(value.updatedAt) && value.updatedAt >= 0;
+    }
+    function read() {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        if (valid(value)) return value;
+      } catch { /* Some browsers deny storage for local documents. */ }
+      return null;
+    }
+    port.onmessage = ({data}) => {
+      if (!valid(data)) return;
+      // A delayed initialisation cannot overwrite a more recent user edit.
+      let latest = read();
+      if (!latest || data.updatedAt > latest.updatedAt) {
+        latest = {dark: data.dark, cb: data.cb, updatedAt: data.updatedAt};
+        try { localStorage.setItem(key, JSON.stringify(latest)); } catch {}
+      }
+      port.postMessage(latest);
+    };
+    window.addEventListener('storage', event => {
+      const latest = event.key === key && read();
+      if (latest) port.postMessage(latest);
+    });
+  });
+})();
+</script></html>

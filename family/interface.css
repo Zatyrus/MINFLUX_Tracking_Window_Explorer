@@ -1,0 +1,650 @@
+/* App family controls. The four UI schemes use the Multinomial Explorer's
+   action, text, card, navigation and workspace colors. Scientific series
+   and the two reference appearance switches have their own role mappings. */
+:root[data-app] {
+  --mf-ink: #172b40;
+  --mf-muted: #455d73;
+  --mf-surface: #fff;
+  --mf-field-shade: #f5f8fa;
+  --mf-page: #f4f7fa;
+  --mf-soft: #edf3f5;
+  --mf-line: #dce5ea;
+  --mf-control: #6b8190;
+  --mf-accent: #086e69;
+  --mf-on-accent: #fff;
+  --mf-focus: #2863a7;
+  --mf-range-rest: #dce5ea;
+  --mf-range-edge: #6b8190;
+  --mf-status-warn: #835400;
+  --mf-status-error: #aa3529;
+  --mf-work-width: 142.5rem;
+  --mf-work-inset: clamp(.75rem, 1vw, 1.5rem);
+  --mf-work-gap: .75rem;
+  --mf-left-rail: clamp(16.125rem, 14.2vw, 18.75rem);
+  --mf-right-rail: clamp(17.375rem, 15.4vw, 20.375rem);
+}
+:root[data-app][data-family-cb="true"] {
+  --mf-accent: #145a86;
+  --mf-focus: #984600;
+}
+:root[data-app][data-family-dark="true"] {
+  --mf-ink: #e9f2f8;
+  --mf-muted: #bdcdd9;
+  --mf-surface: #162532;
+  --mf-field-shade: #1b2e3c;
+  --mf-page: #101b25;
+  --mf-soft: #203341;
+  --mf-line: #3c5362;
+  --mf-control: #8da3af;
+  --mf-accent: #76d9cd;
+  --mf-on-accent: #102631;
+  --mf-focus: #81baff;
+  --mf-range-rest: #3c5362;
+  --mf-range-edge: #8da3af;
+  --mf-status-warn: #ffd083;
+  --mf-status-error: #ffab9b;
+}
+:root[data-app][data-family-dark="true"][data-family-cb="true"] {
+  --mf-accent: #99cfff;
+  --mf-focus: #ffca70;
+}
+:root[data-app] body {
+  --ink: var(--mf-ink);
+  --muted: var(--mf-muted);
+  --paper: var(--mf-surface);
+  --field: var(--mf-surface);
+  --wash: var(--mf-page);
+  --workspace-bg: var(--mf-page);
+  --home-bg: var(--mf-page);
+  --soft: var(--mf-soft);
+  --nav-bg: var(--mf-soft);
+  --line: var(--mf-line);
+  --control-border: var(--mf-control);
+  --teal: var(--mf-accent);
+  --button: var(--mf-accent);
+  --brand: var(--mf-accent);
+  --on-accent: var(--mf-on-accent);
+  --on-button: var(--mf-on-accent);
+  --focus-ring: var(--mf-focus);
+}
+:root[data-app="geometry"] body { --surface: var(--mf-surface); }
+:root[data-app="multinomial"] body { --surface: var(--mf-field-shade); }
+
+/* A full-width masthead with one centered, identically padded content
+   container. Multinomial places its landing inside the workspace <main>. */
+:root[data-app] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mf-control) transparent;
+}
+:root[data-app="multinomial"][data-view="home"] body > main {
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+}
+:root[data-app][data-view="home"] :is([data-family-main], main.home-width, .home-body),
+:root[data-app="geometry"][data-view="home"] body > main {
+  box-sizing: border-box;
+  inline-size: min(100%, var(--mf-measure, 75rem));
+  max-inline-size: var(--mf-measure, 75rem);
+  margin-inline: auto;
+  padding-inline: var(--mf-gutter, clamp(1rem, 3.3vw, 3.5rem));
+}
+:root[data-app][data-view="home"] [data-family-cards] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+:root[data-app][data-view="home"] [data-family-card] {
+  grid-row: auto;
+  min-inline-size: 0;
+  grid-template-rows: auto 1fr auto;
+}
+@media (min-width: 801px) {
+  :root[data-app][data-view="home"] :is([data-family-hero], [data-family-intro], .home-intro, .intro) > p {
+    max-inline-size: 82ch;
+  }
+  :root[data-app][data-view="home"] [data-family-card] > :is(h2, h3) {
+    min-block-size: 2.6em;
+  }
+  @supports (grid-template-rows: subgrid) {
+    :root[data-app][data-view="home"] [data-family-cards] { row-gap: 0; }
+    :root[data-app][data-view="home"] [data-family-card] {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+
+/* The Tracking tab metric is a 35.5 px control with 5 px of breathing
+   room above and below. CRB's extra destinations can wrap as whole tabs. */
+:root[data-app] nav.tabs:not([hidden]) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+  min-block-size: 0;
+  padding: 5px var(--mf-work-inset);
+  margin-block: 0;
+  background: var(--mf-soft);
+  border: 0;
+  border-bottom: 1px solid var(--mf-line);
+}
+:root[data-app] nav.tabs > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-block-size: 0;
+  margin: 0;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mf-muted);
+  box-shadow: none;
+  font: 630 .875rem/1.25 var(--mf-ui, system-ui, sans-serif);
+  white-space: nowrap;
+}
+:root[data-app] nav.tabs > button:hover {
+  color: var(--mf-ink);
+  background: var(--mf-surface);
+}
+:root[data-app] nav.tabs > :is(button.active, button[aria-selected="true"], button[aria-pressed="true"]) {
+  color: var(--mf-on-accent);
+  background: var(--mf-accent);
+}
+
+/* Preserve the native data layout and stacking decisions. At sufficiently
+   wide widths all three share rail measurements, page insets and gutters. */
+:root[data-app="tracking"] {
+  --app-limit: var(--mf-work-width);
+  --page-pad: var(--mf-work-inset);
+  --gutter: var(--mf-work-gap);
+  --rail-left: var(--mf-left-rail);
+  --rail-right: var(--mf-right-rail);
+}
+:root[data-app="geometry"] {
+  --page-pad: var(--mf-work-inset);
+}
+:root[data-app="geometry"] .wrap {
+  box-sizing: border-box;
+  max-inline-size: var(--mf-work-width);
+  margin-inline: auto;
+  padding-inline: var(--mf-work-inset);
+  padding-block-start: 0;
+}
+:root[data-app="geometry"] .wrap > nav.tabs {
+  margin-inline: calc(-1 * var(--mf-work-inset));
+}
+:root[data-app="geometry"] :is(#explorerPane, #exportPane) {
+  margin-block-start: var(--mf-work-gap);
+}
+:root[data-app="geometry"] #explorerPane > .layout { gap: var(--mf-work-gap); }
+:root[data-app="multinomial"] body { --page-inset: var(--mf-work-inset); }
+:root[data-app="multinomial"]:not([data-view="home"]) body > main {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--mf-work-width);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+:root[data-app="multinomial"] body:is([data-view="basic"], [data-view="advanced"], [data-view="export"]) .app-shell {
+  gap: var(--mf-work-gap);
+  margin-inline: var(--mf-work-inset);
+  margin-block-start: var(--mf-work-gap);
+}
+@media (max-width: 1279px) {
+  :root[data-app="multinomial"] body:is([data-view="basic"], [data-view="advanced"]):has(#compact-warnings:not(:empty)) .app-shell {
+    margin-block-start: 0;
+  }
+}
+@media (min-width: 1280px) {
+  :root[data-app="geometry"] #explorerPane > .layout,
+  :root[data-app="multinomial"] body:is([data-view="basic"], [data-view="advanced"]) .app-shell {
+    grid-template-columns: var(--mf-left-rail) minmax(0, 1fr) var(--mf-right-rail);
+  }
+}
+@media (max-width: 760px) {
+  :root[data-app] { --mf-work-gap: .625rem; }
+  :root[data-app] nav.tabs:not([hidden]) { column-gap: 2px; padding-block: 4px; }
+  :root[data-app] nav.tabs > button { padding: 7px 9px; font-size: .8125rem; }
+}
+@media (max-width: 380px) {
+  :root[data-app] nav.tabs > button { padding-inline: 6px; }
+}
+
+/* Native <button> functionality and semantic legend/plot controls are
+   preserved. The same accents identify the primary action and active mode. */
+:root[data-app] body button:where(:not([role="switch"], nav.tabs > button, .simulation-legend button)) {
+  color: var(--mf-ink);
+  background-color: var(--mf-surface);
+  border-color: var(--mf-control);
+  box-shadow: none;
+}
+:root[data-app] body :is(.control-mode-tabs, .settings-level, .sidebar .mode-switch) button {
+  background-color: var(--mf-field-shade);
+}
+:root[data-app] body button:where(:not([role="switch"], nav.tabs > button, .simulation-legend button, .primary, .sample-button, .active, [aria-selected="true"], [aria-pressed="true"])):enabled:hover {
+  color: var(--mf-ink);
+  background-color: var(--mf-soft);
+  border-color: var(--mf-accent);
+}
+:root[data-app] body :is(button.primary, button.sample-button, a.button.primary),
+:root[data-app] body :is(.control-mode-tabs, .settings-level, .sidebar .mode-switch) button:is(.active, [aria-selected="true"], [aria-pressed="true"]) {
+  color: var(--mf-on-accent);
+  background-color: var(--mf-accent);
+  border-color: var(--mf-accent);
+}
+:root[data-app] body :is(button.primary, button.sample-button, a.button.primary):hover,
+:root[data-app] body :is(.control-mode-tabs, .settings-level, .sidebar .mode-switch) button:is(.active, [aria-selected="true"], [aria-pressed="true"]):hover {
+  color: var(--mf-on-accent);
+  background-color: color-mix(in srgb, var(--mf-accent) 90%, var(--mf-ink));
+  border-color: var(--mf-accent);
+}
+:root[data-app] :is(button, input, select, textarea, summary, [href]):where(:not([role="switch"])):focus-visible {
+  outline: 3px solid var(--mf-focus);
+  outline-offset: 2px;
+}
+
+/* CRB's control geometry. Native slider inputs provide keyboard stepping,
+   direct manipulation, value semantics and form behavior on each engine. */
+:root[data-app] body input[type="range"] {
+  --mf-fill-direction: to right;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--mf-accent);
+}
+:root[data-app] body input[type="range"]:dir(rtl) { --mf-fill-direction: to left; }
+:root[data-app] body input[type="range"]::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 6px;
+  border: 1px solid var(--mf-range-edge);
+  border-radius: 5px;
+  background: linear-gradient(var(--mf-fill-direction), var(--mf-accent) 0 var(--mf-range-stop, 0%), var(--mf-range-rest) var(--mf-range-stop, 0%) 100%);
+}
+:root[data-app] body input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid var(--mf-surface);
+  border-radius: 50%;
+  background: var(--mf-accent);
+  box-shadow: 0 0 0 1px var(--mf-range-edge);
+}
+:root[data-app] body input[type="range"]::-moz-range-track {
+  box-sizing: border-box;
+  height: 6px;
+  border: 1px solid var(--mf-range-edge);
+  border-radius: 5px;
+  background: var(--mf-range-rest);
+}
+:root[data-app] body input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--mf-accent);
+}
+:root[data-app] body input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--mf-surface);
+  border-radius: 50%;
+  background: var(--mf-accent);
+  box-shadow: 0 0 0 1px var(--mf-range-edge);
+}
+:root[data-app] body input[type="range"]:disabled { opacity: .52; cursor: default; }
+@media (pointer: coarse) {
+  :root[data-app] body input[type="range"] { min-height: 36px; }
+}
+@media (forced-colors: active) {
+  :root[data-app] body input[type="range"] { -webkit-appearance: auto; appearance: auto; }
+  :root[data-app] body input[type="range"]::-webkit-slider-runnable-track { background: Canvas; border-color: ButtonText; }
+  :root[data-app] body input[type="range"]::-webkit-slider-thumb { background: Highlight; border-color: Canvas; box-shadow: 0 0 0 1px ButtonText; }
+}
+
+/* Native warning details keep their individual source, content and
+   disclosure behavior. The status panel gives both rows the same hierarchy. */
+:root[data-app] :is(.model-status, [data-family-status]) {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-block-size: min(42dvh, 26rem);
+  border: 1px solid var(--mf-line);
+  border-radius: 10px;
+  color: var(--mf-ink);
+  background: var(--mf-surface);
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-part, [data-status-part]) {
+  --mf-state-ink: var(--mf-accent);
+  box-sizing: border-box;
+  display: block;
+  min-inline-size: 0;
+  padding: 10px 11px;
+  color: var(--mf-ink);
+  background: var(--mf-surface);
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-part, [data-status-part]) + :is(.status-part, [data-status-part]) {
+  border-block-start: 1px solid var(--mf-line);
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-part, [data-status-part])[data-level="pending"] {
+  --mf-state-ink: var(--mf-muted);
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-part, [data-status-part])[data-level="warning"] {
+  --mf-state-ink: var(--mf-status-warn);
+  background-color: color-mix(in srgb, var(--mf-status-warn) 5%, var(--mf-surface));
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-part, [data-status-part])[data-level="error"] {
+  --mf-state-ink: var(--mf-status-error);
+  background-color: color-mix(in srgb, var(--mf-status-error) 5%, var(--mf-surface));
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-heading, [data-status-heading]) {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 6px;
+  margin: 0;
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-heading h2, [data-status-label]) {
+  margin: 0;
+  color: var(--mf-ink);
+  font: 700 .8125rem/1.45 var(--mf-ui, system-ui, sans-serif);
+  text-align: start;
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-icon, [data-status-icon]) {
+  display: block;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--mf-state-ink);
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-value, [data-status-value]) {
+  justify-self: end;
+  max-inline-size: 16ch;
+  margin: 0;
+  color: var(--mf-state-ink);
+  font: 650 .75rem/1.45 var(--mf-ui, system-ui, sans-serif);
+  text-align: end;
+  white-space: normal;
+}
+:root[data-app] :is(.model-status, [data-family-status]) :is(.status-part p, [data-status-detail]) {
+  margin: 5px 0 0;
+  color: var(--mf-muted);
+  font: 400 .75rem/1.46 var(--mf-ui, system-ui, sans-serif);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+:root[data-app] :is(.model-status, [data-family-status]) [hidden] { display: none !important; }
+@media (max-width: 760px) {
+  :root[data-app] :is(.model-status, [data-family-status]) { max-block-size: 34dvh; }
+  :root[data-app] :is(.model-status, [data-family-status]) :is(.status-part, [data-status-part]) {
+    padding-block: 7px;
+  }
+}
+@media print {
+  :root[data-app] nav.tabs:not([hidden]) { display: none; }
+}
+
+/* One masthead for the native workspace, landing page and offline guide.
+   The shell draws the border. Its row owns the complete horizontal inset. */
+html[data-app] [data-mast-shell] {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-end: 1px solid var(--mf-line);
+  background: var(--mf-surface);
+  color: var(--mf-ink);
+}
+html[data-app] [data-mast-shell]:not([data-mast-row]) { display: block; }
+html[data-app="geometry"] .wrap > [data-mast-shell] { margin-inline: calc(-1 * var(--mf-work-inset)); }
+html:root[data-app][data-view] [data-mast-row]:not([hidden]) {
+  --mast-padding: max(var(--mf-work-inset), calc((100% - var(--mf-work-width)) / 2 + var(--mf-work-inset)));
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 20px;
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: none;
+  min-block-size: 64px;
+  margin-inline: 0;
+  padding: 9px var(--mast-padding);
+  color: var(--mf-ink);
+  font: 400 1rem/normal var(--mf-ui);
+}
+html:root[data-app="geometry"] .wrap > [data-mast-shell][data-mast-row]:not([hidden]) {
+  margin-inline: calc(-1 * var(--mf-work-inset));
+}
+html:root[data-app][data-view] [data-mast-shell][data-mast-row]:not([hidden]) { min-block-size: 65px; }
+html[data-app] [data-mast-shell][hidden] { display: none; }
+html:root[data-app] [data-mast-row] > [data-mast-brand] {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--mf-ink);
+  text-decoration: none;
+}
+html[data-app] [data-mast-brand] > :is(svg, img, .brandmark) {
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 42px;
+  inline-size: 42px;
+  block-size: 42px;
+  min-inline-size: 42px;
+  margin: 0;
+  padding: 0;
+}
+html[data-app] [data-mast-brand] > div:not(.brandmark) { min-inline-size: 0; }
+html[data-app] [data-mast-brand] :is([data-mast-family], .eyebrow, .family-name, .family) {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--mf-accent);
+  font: 700 .6875rem/1.3 system-ui, "DejaVu Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+html:root[data-app] [data-mast-brand] :is(h1, .project-title, .home-brand-name, [data-mast-title]) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--mf-ink);
+  font: 730 clamp(1.375rem, calc(1.7vw + .10rem), 1.875rem)/1.12 system-ui, "DejaVu Sans", sans-serif;
+  letter-spacing: -.04em;
+  overflow-wrap: break-word;
+}
+html[data-app] [data-mast-brand] .title-join { color: var(--mf-accent); }
+html:root[data-app] [data-mast-row] > [data-family-themes] {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  inline-size: auto;
+  max-inline-size: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+html[data-app] [data-mast-row] [data-mast-version] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  max-inline-size: 100%;
+  margin: 0;
+  color: var(--mf-muted);
+  font: 400 .65rem/1.3 var(--mf-ui);
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+html[data-app] [data-mast-version] .project-name { font: inherit; letter-spacing: inherit; }
+html[data-app] [data-mast-version] .header-note {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: 400 .8125rem/normal var(--mf-ui);
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  html:root[data-app][data-view] [data-mast-row]:not([hidden]) {
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 11px 12px;
+  }
+  html:root[data-app] [data-mast-row] > [data-mast-brand] { flex-basis: 100%; gap: 9px; }
+  html[data-app] [data-mast-brand] > :is(img, svg, .brandmark) {
+    inline-size: 36px; block-size: 36px; min-inline-size: 36px; flex-basis: 36px;
+  }
+  html:root[data-app] [data-mast-brand] :is(h1, .project-title, .home-brand-name, [data-mast-title]) { font-size: 1.375rem; }
+  html:root[data-app] [data-mast-row] > [data-family-themes] {
+    justify-content: flex-start;
+    inline-size: 100%;
+    margin: 0;
+  }
+  html[data-app] [data-mast-row] [data-mast-version] { gap: 6px; font-size: .62rem; }
+  html[data-app] [data-mast-version] .header-note { font-size: .75rem; }
+}
+@media (max-width: 480px) {
+  html[data-app] [data-mast-row] [data-mast-version] { flex-basis: 100%; }
+}
+
+/* Reset and mode controls share the Geometry Explorer's button shape and type. */
+:root[data-app] body button[data-family-command] {
+  border-radius: 7px;
+  font: normal 650 .75rem/normal var(--mf-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:root[data-app] body button[data-export-primary]:not(:disabled) {
+  background: var(--mf-accent); color: var(--mf-on-accent); border-color: var(--mf-accent);
+}
+:root[data-app] body button[data-export-primary]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mf-accent) 90%, var(--mf-ink));
+}
+:root[data-app] body [data-record-actions] {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  align-items: stretch; width: 100%; min-width: 0; box-sizing: border-box;
+}
+:root[data-app] body [data-record-actions] > button {
+  width: 100%; min-width: 0; margin: 0; box-sizing: border-box;
+  min-height: 2.1rem; padding: .35rem .55rem; text-align: center; white-space: normal;
+}
+
+/* Export disclosure spacing follows the native Tracking file controls. */
+html:root[data-app] body details:is([data-panel-save],[data-figure-labels]) {
+  box-sizing: border-box; width: 100%; min-width: 0;
+  border: 0; border-top: 1px solid var(--mf-line); border-radius: 0;
+  margin: 0; padding: 0; background: transparent; box-shadow: none;
+}
+html:root[data-app] body :is([data-panel-save],[data-figure-labels]) > summary {
+  display: list-item; box-sizing: border-box; width: 100%; min-height: 0;
+  list-style: revert; list-style-position: inside; cursor: pointer; text-align: left;
+  margin: 0; padding: 9px 0; border: 0; color: var(--mf-ink);
+  background: transparent; font: 700 .875rem/1.45 var(--mf-ui);
+}
+html:root[data-app] body :is([data-panel-save],[data-figure-labels]) > summary::marker {
+  color: var(--mf-muted); font-size: .85em;
+}
+html:root[data-app] body [data-panel-save-body] {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0;
+  min-width: 0; box-sizing: border-box; margin: 0; padding: 0 0 19px;
+}
+html:root[data-app] body [data-panel-save-body] > label {
+  display: block; min-height: 0; padding: 0; margin: 0;
+  color: var(--mf-ink); font: 600 .8125rem/1.45 var(--mf-ui);
+}
+html:root[data-app] body [data-panel-save-row] {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; align-items: stretch;
+}
+html:root[data-app] body [data-panel-save-row] :is(select, button) {
+  display: block; box-sizing: border-box; height: 2.25rem; width: 100%; min-width: 0;
+  margin: 0; padding: 7px 8px; border: 1px solid var(--mf-control); border-radius: .32rem;
+  color: var(--mf-ink); background-color: var(--mf-surface);
+}
+html:root[data-app] body [data-panel-save-row] select { font: 400 .8125rem/1.35 var(--mf-ui); padding-right: 1.4rem; }
+html:root[data-app] body [data-panel-save-row] button { white-space: nowrap; font: 650 .75rem/1.35 var(--mf-ui); }
+html:root[data-app] body [data-panel-save-body] > small {
+  display: block; margin: 5px 0 0; padding: 0; color: var(--mf-muted);
+  text-align: left; font: 400 .6875rem/1.55 var(--mf-ui);
+}
+html:root[data-app] body [data-label-fields] {
+  display: grid; grid-template-columns: minmax(0,1fr); grid-auto-flow: row;
+  width: 100%; min-width: 0; gap: .25rem; box-sizing: border-box; margin: 0; padding: 0 0 .85rem;
+}
+html:root[data-app] body [data-label-fields] > label {
+  display: block; margin: 0; padding: 0; min-height: 0; text-align: start;
+  font: 450 .8125rem/1.45 var(--mf-ui); color: var(--mf-muted);
+}
+html:root[data-app] body [data-label-fields] > input + label { margin-block-start: .45rem; }
+html:root[data-app] body [data-label-fields] > input {
+  display: block; box-sizing: border-box; margin: 0; width: 100%; min-width: 0;
+  min-height: 1.95rem; padding: .26rem .43rem; font: 400 .8125rem/1.35 var(--mf-ui);
+}
+html:root[data-app] body [data-parameter-header] {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: .25rem .65rem; flex-wrap: wrap; margin: .35rem 0 .4rem; min-width: 0;
+}
+html:root[data-app] body [data-parameter-header] > h3 { margin: 0; }
+html:root[data-app] body button[data-parameter-toggle] {
+  display: inline-flex; width: auto; min-width: 0; min-height: 1.75rem; align-items: center;
+  justify-content: flex-end; gap: .4rem; margin: 0 0 0 auto; padding: .22rem .1rem;
+  border: 0; border-radius: .18rem; background: transparent; color: var(--mf-ink);
+  font: 600 .8125rem/1.38 var(--mf-ui); text-align: end; box-shadow: none;
+}
+html:root[data-app] body button[data-parameter-toggle]::before {
+  content: ''; display: inline-block; width: 0; height: 0; flex: none;
+  border: .24rem solid transparent; border-right: 0; border-left: .36rem solid var(--mf-muted);
+}
+html:root[data-app] body button[data-parameter-toggle][aria-expanded="true"]::before { transform: rotate(90deg); }
+html:root[data-app] body button[data-parameter-toggle]:hover { color: var(--mf-accent); text-decoration: underline; }
+html:root[data-app] body [data-parameter-table-view][hidden] { display: none; }
+html:root[data-app] body [data-parameter-table-view] { min-width: 0; margin: .65rem 0 1rem; }
+html:root[data-app] body [data-parameter-table-view] table {
+  width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; border: none;
+  color: var(--mf-ink); background: transparent; font: 400 .86rem/1.55 var(--mf-ui);
+}
+html:root[data-app] body [data-parameter-table-view] :is(th,td) {
+  box-sizing: border-box; height: auto; width: auto; padding: .38rem .48rem; border: 0;
+  border-bottom: 1px solid var(--mf-line); background: transparent; text-align: start;
+  vertical-align: top; overflow-wrap: anywhere; font: inherit; white-space: normal;
+}
+html:root[data-app] body [data-parameter-table-view] thead th { font-weight: 700; }
+html:root[data-app] body [data-parameter-table-view] tbody th { font-weight: 500; }
+html:root[data-app] body [data-parameter-table-view] thead th:nth-child(1) { width: 32%; }
+html:root[data-app] body [data-parameter-table-view] thead th:nth-child(2) { width: 47%; }
+@media (max-width: 34rem) {
+  html:root[data-app] body [data-parameter-table-view] :is(th,td) { padding: .38rem .35rem; }
+  html:root[data-app] body [data-parameter-table-view] thead th:nth-child(1) { width: 37%; }
+  html:root[data-app] body [data-parameter-table-view] thead th:nth-child(2) { width: 43%; }
+}
+

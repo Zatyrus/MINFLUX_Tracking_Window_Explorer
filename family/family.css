@@ -1,0 +1,136 @@
+/* Shared MINFLUX interface colors and typography.
+   UI accent is for navigation and interaction. Plot neutrals are the canvas, ink and grid.
+   Each explorer owns the hues, dashes, symbols and ordering of its scientific series. */
+html[data-app] {
+  --mf-page:#edf2f3; --mf-surface:#ffffff; --mf-soft:#e3efed; --mf-ink:#182f39;
+  --mf-muted:#455c65; --mf-line:#cbd8d9; --mf-control:#778f94;
+  --mf-accent:#08665e; --mf-on-accent:#ffffff; --mf-focus:#a44605;
+  --mf-plot-surface:#ffffff; --mf-plot-ink:#243842; --mf-plot-muted:#495e69; --mf-plot-grid:#cbd5da;
+  --mf-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mf-measure:75rem; --mf-gutter:clamp(1rem,3.3vw,3.5rem);
+  color-scheme:light;
+}
+html[data-family-cb="true"] {
+  --mf-accent:#175789; --mf-on-accent:#ffffff; --mf-soft:#e4edf7; --mf-focus:#a34800;
+}
+html[data-family-dark="true"] {
+  color-scheme:dark; --mf-page:#14242c; --mf-surface:#1e313a; --mf-soft:#2a4247;
+  --mf-ink:#f1f6f6; --mf-muted:#c2d0d1; --mf-line:#415960; --mf-control:#779198;
+  --mf-accent:#8bdcce; --mf-on-accent:#112f2f; --mf-focus:#ffd18c;
+  --mf-plot-surface:#1d303a; --mf-plot-ink:#f0f5f5; --mf-plot-muted:#c2d0d2; --mf-plot-grid:#576e76;
+}
+html[data-family-dark="true"][data-family-cb="true"] {
+  --mf-accent:#a1ceff; --mf-on-accent:#152d42; --mf-soft:#293e51; --mf-focus:#ffcf87;
+}
+html[data-app] body {
+  --paper:var(--mf-surface); --ink:var(--mf-ink); --muted:var(--mf-muted); --line:var(--mf-line);
+  --wash:var(--mf-page); --page:var(--mf-page); --brand:var(--mf-accent); --tag:var(--mf-soft);
+  --on-brand:var(--mf-on-accent); --accent:var(--mf-accent); --button:var(--mf-accent);
+  --on-button:var(--mf-on-accent); --teal:var(--mf-accent); --on-accent:var(--mf-on-accent);
+  --workspace-bg:var(--mf-page); --nav-bg:var(--mf-soft); --bg:var(--mf-page);
+  --ui-focus:var(--mf-focus); --focus-ring:var(--mf-focus); --title-color:var(--mf-ink);
+  --field:var(--mf-surface); --control-border:var(--mf-control);
+  scrollbar-color:var(--mf-line) transparent;
+}
+html[data-app] :is(a,button,summary,select,input,textarea,[tabindex]):focus-visible {
+  outline:3px solid var(--mf-focus); outline-offset:3px;
+}
+html[data-app][data-view="home"] body,
+html[data-app][data-view="home"] .home-page {
+  color:var(--mf-ink); background:var(--mf-page); font-family:var(--mf-ui);
+}
+html[data-view="home"] :is(main.home-width,.home-body,body>main:not(:has(#home))) {padding-block:0 2.5rem}
+html[data-view="home"] :is([data-family-hero],[data-family-intro],.home-intro,.intro) {
+  padding:clamp(1.9rem,3.1vw,3rem) 0 0; margin:0; text-align:start;
+}
+html[data-view="home"] :is([data-family-hero],[data-family-intro],.home-intro,.intro) :is(h1,h2) {
+  max-width:100%; margin:0; color:var(--mf-ink); font:730 clamp(2rem,3.35vw,3.12rem)/1.07 var(--mf-ui);
+  letter-spacing:-.05em; text-wrap:balance;
+}
+html[data-view="home"] :is([data-family-hero],[data-family-intro],.home-intro,.intro)>p {
+  max-width:73ch; margin:.85rem 0 0; color:var(--mf-muted); font:400 1.04rem/1.48 var(--mf-ui);
+  text-align:start; hyphens:manual; text-wrap:pretty;
+}
+html[data-view="home"] :is([data-family-actions],.home-actions,.actions) {
+  display:flex; gap:.6rem; flex-wrap:wrap; margin:1.2rem 0 0;
+}
+html[data-view="home"] :is([data-family-actions],.home-actions,.actions,[data-family-assumptions],.home-assumptions,.assumptions) :is(a.button,button) {
+  display:inline-flex; align-items:center; justify-content:center; min-height:2.72rem; padding:.52rem 1rem;
+  border:1px solid var(--mf-control); border-radius:5px; background:var(--mf-surface); color:var(--mf-ink);
+  font:640 .92rem/1.28 var(--mf-ui); text-decoration:none; box-shadow:none;
+}
+html[data-view="home"] :is([data-family-actions],.home-actions,.actions)>:first-child {
+  background:var(--mf-accent); color:var(--mf-on-accent); border-color:var(--mf-accent);
+}
+html[data-view="home"] :is([data-family-cards],.home-cards,.cards) {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.7rem,1.3vw,1.2rem);
+  margin:clamp(1.45rem,2.8vw,2.25rem) 0 1.3rem;
+}
+html[data-view="home"] :is([data-family-card],.home-cards article,.cards .panel-link) {
+  min-width:0; margin:0; display:grid; grid-template-rows:auto 1fr auto; align-items:start;
+  padding:clamp(.85rem,1.35vw,1.25rem); border:1px solid var(--mf-line);
+  border-radius:7px; background:var(--mf-surface); color:var(--mf-ink); text-align:start; box-shadow:none;
+}
+html[data-view="home"] :is([data-family-card],.home-cards article,.cards .panel-link) :is(h2,h3) {
+  display:flex; align-items:baseline; gap:.55rem; margin:0; color:var(--mf-ink);
+  font:680 clamp(.99rem,1.3vw,1.1rem)/1.3 var(--mf-ui); letter-spacing:-.025em; text-align:start;
+}
+html[data-view="home"] :is([data-family-letter],.home-cards .panel-letter,.cards .letter,.home-cards .letter) {
+  display:inline-grid; place-items:center; flex:0 0 1.57rem; width:1.57rem; height:1.57rem;
+  border-radius:4px; color:var(--mf-accent); background:var(--mf-soft); font:740 .83rem/1 var(--mf-ui);
+}
+html[data-view="home"] :is([data-family-card],.home-cards article,.cards .panel-link)>:is(svg,img) {
+  display:block; width:100%; height:clamp(11.5rem,15vw,14.5rem); max-height:none; object-fit:contain;
+  margin:.8rem auto; align-self:center;
+}
+html[data-app="tracking"][data-view="home"] [data-family-card]>img {background:transparent;border-radius:3px}
+html[data-view="home"] :is([data-family-card],.home-cards article,.cards .panel-link)>p,
+html[data-view="home"] :is([data-family-assumptions],.home-assumptions,.assumptions)>p {
+  margin:0; color:var(--mf-muted); font:400 .94rem/1.48 var(--mf-ui);
+  text-align:start; hyphens:manual; text-wrap:pretty;
+}
+html[data-view="home"] :is([data-family-assumptions],.home-assumptions,.assumptions) {
+ display:flex;align-items:center;justify-content:space-between;gap:1.1rem;padding:1rem 0;
+ border-top:1px solid var(--mf-line);background:transparent;
+}
+html[data-view="home"] :is([data-family-assumptions],.home-assumptions,.assumptions) strong {color:var(--mf-ink)}
+html[data-view="home"] :is([data-family-resources],.home-resources) {
+ display:flex; flex-wrap:wrap; gap:.6rem 1.3rem; padding:0; margin:0;
+}
+html[data-view="home"] :is([data-family-resources],.home-resources) a {
+  color:var(--mf-accent); font:530 .88rem/1.5 var(--mf-ui); text-underline-offset:3px;
+}
+html[data-app] [data-family-themes] {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .95rem;margin-inline-start:auto}
+html[data-app][data-view="app"] body {
+  font-family:var(--mf-ui);background-color:var(--mf-page);color:var(--mf-ink);
+}
+html[data-view="app"] :is(.app-header,header.site) {background:var(--mf-surface);border-bottom-color:var(--mf-line)}
+html[data-view="app"] .tabs {background:var(--mf-soft);border-color:var(--mf-line)}
+html[data-view="app"] .tabs button {border-radius:5px}
+html[data-view="app"] .tabs :is(button.active,button[aria-selected="true"],button[aria-current="page"]) {
+  background:var(--mf-accent);color:var(--mf-on-accent);
+}
+html[data-view="app"] :is([data-family-panel],.panel,.plot-panel) {border-color:var(--mf-line);border-radius:7px;background:var(--mf-surface);box-shadow:none}
+html[data-view="app"] :is([data-family-panel-title],.panelhead h3,.plot-title) {
+  color:var(--mf-ink);font-family:var(--mf-ui);letter-spacing:-.019em;
+}
+html[data-view="app"] :is(.panelletter,.panel-letter,.panel-letter-badge) {
+  background:var(--mf-soft);color:var(--mf-accent);border-radius:4px;
+}
+html[data-app] [data-doc-content] {scroll-margin-block-start:1.2rem}
+@media(max-width:800px) {
+  html[data-view="home"] :is([data-family-cards],.home-cards,.cards) {grid-template-columns:minmax(0,1fr)}
+  html[data-view="home"] :is([data-family-card],.home-cards article,.cards .panel-link)>:is(svg,img) {height:clamp(12.5rem,48vw,17rem);max-width:28rem}
+  html[data-view="home"] :is([data-family-assumptions],.home-assumptions,.assumptions) {align-items:flex-start;flex-direction:column;gap:.8rem}
+}
+@media(max-width:650px) {
+  html[data-app] {--mf-gutter:1rem}
+  html[data-view="home"] :is([data-family-hero],[data-family-intro],.home-intro,.intro) {padding-top:1.5rem}
+  html[data-view="home"] :is([data-family-hero],[data-family-intro],.home-intro,.intro) :is(h1,h2) {font-size:clamp(1.85rem,8vw,2.25rem)}
+}
+/* The landing-page action may be a link or a button. */
+html[data-app][data-view="home"] [data-family-actions] :is(a.button.primary,button.primary,#start-exploring) {
+  color:var(--mf-on-accent);background:var(--mf-accent);border-color:var(--mf-accent);
+}
+html[data-app][data-view="home"] .home-footer {margin-top:0;border:0;padding-top:0}
+html[data-app][data-doc-style] :is(.reading-search,.reading-tools)[data-doc-nav]{top:0}

@@ -1,0 +1,144 @@
+/* The timing pair sits inside a padded disclosure; the navigation tabs' own
+   side padding would take 26 px from that rail a second time. */
+:root[data-app="tracking"] .tracking-settings-card {
+  margin-block-end: 10px;
+  border: 1px solid var(--mf-line);
+  border-radius: var(--surface-radius, 8px);
+  background: var(--mf-surface);
+  min-inline-size: 0;
+}
+:root[data-app="tracking"] .tracking-settings-card > .control-mode-tabs {
+  padding: 10px 12px 0;
+  border: 0;
+}
+:root[data-app="tracking"] body .tracking-settings-card > .control-tray {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+html[data-app="tracking"] [data-family-timing-selector] {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  inline-size: 100%;
+  padding: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+html[data-app="tracking"] [data-family-timing-selector] > button {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 36px;
+  padding: .42rem 1px;
+  padding-inline: clamp(1px, .6cqi, 3px);
+  font-size: .75rem;
+  font-size: clamp(.6875rem, 5.55cqi, .8125rem);
+  letter-spacing: -.012em;
+  line-height: 1.25;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+@media (max-width: 760px) {
+  html[data-app="tracking"] [data-family-timing-selector] > button { min-block-size: 44px; }
+}
+html[data-app="tracking"][data-view="home"] .tracking-home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+html[data-app="tracking"][data-view="home"] [data-family-themes] { margin-inline-start: auto; }
+html[data-app="tracking"][data-view="docs"],
+html[data-app="tracking"][data-view="docs"] body {
+  background: var(--mf-page, Canvas);
+  color: var(--mf-ink, CanvasText);
+}
+html[data-app="tracking"][data-view="docs"] main > .intro {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+html[data-app="tracking"][data-view="docs"] #nav a:is(:focus-visible,:hover) {
+  background: var(--mf-soft, ButtonFace);
+}
+html[data-app="tracking"][data-view="docs"] .tracking-guide-header {
+  position: static;
+  border-bottom: 1px solid var(--mf-line, #c5d4d7);
+  background: var(--mf-surface, Canvas);
+  color: var(--mf-ink, CanvasText);
+}
+html[data-app="tracking"][data-view="docs"] .tracking-guide-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+html[data-app="tracking"][data-view="docs"] .tracking-guide-header a {
+  color: var(--mf-accent, LinkText);
+}
+html[data-app="tracking"][data-view="docs"] .tracking-guide-header .results {
+  color: var(--mf-muted, CanvasText);
+}
+html[data-app="tracking"][data-view="docs"] .tracking-guide-header [data-family-themes] {
+  margin-inline-start: auto;
+}
+@media (min-width: 771px) {
+  html[data-app="tracking"][data-view="docs"] .layout > aside {
+    top: 1rem;
+    height: calc(100dvh - 2rem);
+  }
+}
+@media (max-width: 720px) {
+  html[data-app="tracking"][data-view="docs"],
+  html[data-app="tracking"][data-view="docs"] .layout {
+    overflow-x: clip;
+  }
+  html[data-app="tracking"][data-view="home"] .home-brand { flex-wrap: wrap; }
+  html[data-app="tracking"][data-view="home"] [data-family-themes],
+  html[data-app="tracking"][data-view="docs"] .tracking-guide-header [data-family-themes] {
+    margin-inline-start: 0;
+  }
+}
+
+/* A pointer-transparent vector layer keeps ticks and axis titles sharp at all zoom levels. */
+html[data-app="tracking"] .figures .panel { position: relative; }
+html[data-app="tracking"] .figures .plot-axis-labels {
+  position: absolute;
+  display: block;
+  max-inline-size: none;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 32rem) {
+  /* The native Science tab has an extra card gutter around each equation. */
+  html[data-app="tracking"][data-view="app"][data-doc-style] [data-science-article] [data-reader-row] {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: .25rem;
+    padding-inline: .3rem;
+  }
+  html[data-app="tracking"][data-view="app"][data-doc-style] [data-science-article] [data-reader-num] {
+    padding-inline: .2rem 0;
+  }
+  html[data-app="tracking"][data-view="app"][data-doc-style] [data-science-article] .equation-math > .katex-display > .katex {
+    font-size: max(.95rem, 15px);
+  }
+}
+
+@media (max-width: 32rem) {
+  html[data-app="tracking"][data-view="docs"][data-doc-style] .guide-section [data-reader-equation][data-reader-row] {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: .25rem;
+    padding-inline: .375rem;
+  }
+}

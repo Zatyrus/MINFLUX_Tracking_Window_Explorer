@@ -1,0 +1,17 @@
+/* Shared input, result and figure explanations. */
+html:root body [data-mf-tooltip] {
+  position: fixed; inset: auto; z-index: 3000; box-sizing: border-box;
+  width: max-content; max-width: min(320px, calc(100vw - 16px)); max-height: calc(100dvh - 16px);
+  margin: 0; padding: 12px 14px; overflow: auto; overflow-wrap: anywhere; white-space: normal;
+  border: 1px solid #91acbd; border-radius: 6px; box-shadow: 0 4px 18px #0004;
+  background: #102e43; color: #fff; text-align: left; pointer-events: auto;
+  font: normal 400 .8125rem/1.55 var(--mf-ui, system-ui, sans-serif);
+}
+html:root[data-family-dark="true"] body [data-mf-tooltip] { background: #243e51; border-color: #93aebb; }
+html:root[data-family-cb="true"] body [data-mf-tooltip] { border-color: #8dbbdf; background: #18344e; }
+html:root body [data-mf-tooltip][hidden] { display: none !important; }
+@media print { html:root body [data-mf-tooltip] { display: none !important; } }
+
+html[data-app] [data-mf-result-target]:focus-visible {
+  outline: 2px solid var(--mf-accent, #147989); outline-offset: 2px; border-radius: 2px;
+}

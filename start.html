@@ -1,0 +1,82 @@
+<!doctype html>
+<html data-doc-style="field-notes" lang="en" data-app="tracking" data-view="home" data-family-dark="false" data-family-cb="false">
+<head>
+<script>if (/^#(?:explore|help|instructions|science|export|instruction-\d+|help-[\w-]+|science-[\w-]+|stage-\d+|eq-\d+|variables|glossary)$/.test(location.hash)) location.replace("interactive/MINFLUX_Tracking_Window_Explorer.html" + location.search + location.hash);</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore how a MINFLUX tracking window and photon-limited acquisition select a diffusing particle population.">
+  <title>MINFLUX Tracking Window Explorer</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicons/mark.svg" data-family-emblem="assets/favicons/mark">
+    
+  <link rel="stylesheet" href="src/landing.css">
+
+<link rel="stylesheet" href="family/tracking.css">
+<link rel="stylesheet" href="family/family.css">
+<script src="family/scientific-palette.js"></script>
+<script src="family/appearance.js"></script>
+<script defer src="family/tracking.js"></script>
+
+<link rel="stylesheet" href="family/field-notes.css">
+<link rel="stylesheet" href="family/interface.css">
+<link rel="stylesheet" href="family/appearance-switches.css">
+<script defer src="family/reader.js"></script>
+<link rel="stylesheet" href="family/field-help.css">
+<script defer src="family/input-tips.js"></script>
+<script defer src="family/interface.js"></script>
+<script defer src="family/field-help.js"></script>
+</head>
+<body>
+  <header data-mast-shell class="home-masthead" data-family-header data-family-masthead>
+    <div data-mast-row class="home-width home-brand" data-family-brand>
+      <a data-mast-brand class="tracking-home-brand" data-family-brand-link href="start.html" aria-label="MINFLUX Tracking Window Explorer home"><img data-family-emblem src="assets/favicons/mark.svg" alt="" width="42" height="42">
+      <div>
+        <div class="family-name" data-family-eyebrow>MINFLUX EXPLORER</div>
+        <div class="project-title" data-family-title>MINFLUX Tracking Window Explorer</div>
+      </div></a>
+      <div class="appearance-controls" data-family-themes role="group" aria-label="Appearance">
+  <span class="version-block" data-mast-version><span class="project-name">MINFLUX / TRACKING WINDOW EXPLORER</span><span class="header-note">v0.1.1</span></span>
+  <label><span>Dark mode</span><input type="checkbox" role="switch" data-family-toggle="dark"><span aria-hidden="true"></span></label>
+  <label><span>Color-blind mode</span><input type="checkbox" role="switch" data-family-toggle="cb"><span aria-hidden="true"></span></label>
+</div>
+    </div>
+  </header>
+  <main class="home-width" data-family-main>
+    <section class="home-intro" data-family-intro data-family-hero aria-labelledby="home-title">
+      <h1 id="home-title">Which particles stay in a MINFLUX track?</h1>
+      <p>Follow a diffusing particle through a photon-limited update. Explore how the tracking window and acquisition time shape the population you observe.</p>
+      <div class="home-actions" data-family-actions>
+        <a class="button primary" href="interactive/MINFLUX_Tracking_Window_Explorer.html">Open explorer</a>
+        <a class="button" href="interactive/MINFLUX_Tracking_Window_Explorer.html#experiments">Try an experiment</a>
+      </div>
+    </section>
+    <div class="home-cards" data-family-cards>
+      <article data-family-card>
+        <h2><span class="panel-letter" data-family-letter aria-hidden="true">A</span>What sets the tracking window?</h2>
+        <img data-tracking-art="optical" src="assets/landing/optical-light-standard.svg" alt="Map of the collection-weighted excitation field with six scan positions and the circular working boundary.">
+        <p>See how the target coordinate pattern sets the working disk and how an off-center start reduces the available radius.</p>
+      </article>
+      <article data-family-card>
+        <h2><span class="panel-letter" data-family-letter aria-hidden="true">B</span>Can a particle leave and return?</h2>
+        <img data-tracking-art="paths" src="assets/landing/paths-light-standard.svg" alt="Sampled Brownian paths start at the center of the working disk. Line styles distinguish paths that stay inside, return, or end outside.">
+        <p>Follow paths that stay inside the disk, cross the boundary and return, or end outside after one update.</p>
+      </article>
+      <article data-family-card>
+        <h2><span class="panel-letter" data-family-letter aria-hidden="true">E</span>Does tracking favor slower particles?</h2>
+        <img data-tracking-art="selection" src="assets/landing/selection-light-standard.svg" alt="The retained diffusion density peaks at low diffusion coefficients. Below it, three curves show the chance of passing successive tracking stages.">
+        <p>Compare the starting and retained diffusion distributions. The lower curves show the probability of passing each tracking stage.</p>
+      </article>
+    </div>
+    <footer class="home-footer" data-family-footer>
+      <div class="assumptions" data-family-assumptions>
+        <p><strong>Model assumptions.</strong> The explorer combines two-dimensional Brownian first exit, a fixed or initial-position-weighted photon rate, and ideal independent recentering at each update.</p>
+        <a class="button" href="interactive/MINFLUX_Tracking_Window_Explorer.html#science">Read the Science</a>
+      </div>
+      <nav class="home-resources" data-family-resources aria-label="Explorer resources">
+        <a href="docs/USER_GUIDE.html">Offline guide</a>
+        <a href="docs/SCIENCE_WALKTHROUGH.html">Scientific walkthrough</a>
+        <a href="docs/USER_GUIDE.html#licenses">Licenses</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

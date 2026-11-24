@@ -1,0 +1,128 @@
+/* The application and its offline readers use the same four appearance switches. */
+html[data-app][data-doc-style] {
+  --reader-mono: Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  --code-paper: #f1f5f7;
+  --code-ink: #203644;
+  --code-edge: #b8c7ce;
+  --code-keyword: #713488;
+  --code-call: #005b79;
+  --code-string: #086349;
+  --code-number: #93400e;
+  --code-comment: #4e6373;
+}
+html[data-app][data-doc-style][data-family-cb="true"] {
+  --code-paper: #f2f5f8;
+  --code-ink: #203347;
+  --code-edge: #b7c6d7;
+  --code-keyword: #504087;
+  --code-call: #075487;
+  --code-string: #833d64;
+  --code-number: #794900;
+  --code-comment: #4c6273;
+}
+html[data-app][data-doc-style][data-family-dark="true"] {
+  --code-paper: #1b2d3a;
+  --code-ink: #edf5fb;
+  --code-edge: #425d6c;
+  --code-keyword: #e5b6f6;
+  --code-call: #88d9f6;
+  --code-string: #8bdfbd;
+  --code-number: #ffbd90;
+  --code-comment: #b2c6d1;
+}
+html[data-app][data-doc-style][data-family-dark="true"][data-family-cb="true"] {
+  --code-paper: #1b293b;
+  --code-ink: #eef4ff;
+  --code-edge: #485e77;
+  --code-keyword: #d1c1ff;
+  --code-call: #91d2ff;
+  --code-string: #f4b9d7;
+  --code-number: #f5ce87;
+  --code-comment: #b0c4d5;
+}
+html[data-app][data-doc-style] [data-doc-content] :is(pre, code, kbd) {
+  font-family: var(--reader-mono);
+  font-variant-ligatures: none;
+  hyphens: none;
+}
+html[data-app][data-doc-style] [data-doc-content] :is(p, li, td, th, dd) code {
+  background: var(--code-paper);
+  color: var(--code-ink);
+  overflow-wrap: anywhere;
+}
+html[data-app][data-doc-style] [data-doc-content] pre {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: .85rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--code-edge);
+  border-radius: .3rem;
+  background: var(--code-paper);
+  color: var(--code-ink);
+  font: 400 .9rem/1.6 var(--reader-mono);
+  text-align: start;
+  white-space: pre;
+  tab-size: 4;
+}
+html[data-app][data-doc-style] [data-doc-content] pre > code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+html[data-app][data-doc-style] [data-doc-content] pre:has(> button) {
+  position: relative;
+  padding-block-start: 2.9rem;
+}
+html[data-app][data-doc-style] [data-doc-content] pre > button {
+  position: absolute;
+  top: .45rem;
+  right: .65rem;
+  width: auto;
+  min-height: 1.8rem;
+  margin: 0;
+  padding: .2rem .6rem;
+  border: 1px solid var(--code-edge);
+  border-radius: .3rem;
+  background: var(--reader-paper);
+  color: var(--reader-accent);
+  font: 600 .78rem/1.35 var(--reader-sans);
+  cursor: pointer;
+}
+html[data-app][data-doc-style] [data-doc-content] pre > button:hover {
+  background: var(--reader-tint);
+}
+html[data-app][data-doc-style] [data-doc-content] pre > button:focus-visible {
+  outline: 2px solid var(--reader-focus);
+  outline-offset: 2px;
+}
+html[data-app][data-doc-style] [data-doc-content] :is([data-reader-equation], .equation, .equation-card) > details code {
+  display: block;
+  padding: .55rem .75rem;
+  margin: .15rem 0 .6rem;
+  border-radius: .25rem;
+  background: var(--code-paper);
+  color: var(--code-ink);
+  font: 400 .87rem/1.6 var(--reader-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+html[data-app] [data-doc-content] [data-code-token="keyword"] { color: var(--code-keyword); font-weight: 700; }
+html[data-app] [data-doc-content] [data-code-token="call"] { color: var(--code-call); }
+html[data-app] [data-doc-content] [data-code-token="string"] { color: var(--code-string); }
+html[data-app] [data-doc-content] [data-code-token="number"] { color: var(--code-number); }
+html[data-app] [data-doc-content] [data-code-token="comment"] { color: var(--code-comment); font-style: italic; }
+
+@media (max-width: 45rem) {
+  html[data-app][data-doc-style] [data-doc-content] pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
