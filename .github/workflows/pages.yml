@@ -1,0 +1,97 @@
+name: Deploy MINFLUX Tracking Window Explorer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and prepare site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Run scientific regression tests
+        run: node --test tests/model.test.cjs
+
+      - name: Prepare static site
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          site_dir="$(mktemp -d "$RUNNER_TEMP/minflux-pages.XXXXXX")"
+
+          # Keep the app's relative paths intact.
+          cp -R start.html assets docs family interactive src "$site_dir/"
+
+          # Include public repository metadata when present.
+          for file in LICENSE LICENSE.md LICENSE.txt NOTICE NOTICE.md README.md CITATION.cff THIRD_PARTY_NOTICES.md CNAME; do
+            if [ -f "$file" ]; then
+              cp "$file" "$site_dir/"
+            fi
+          done
+
+          if [ -f index.html ]; then
+            cp index.html "$site_dir/index.html"
+          else
+            # Give the project URL an entry point and preserve URL settings.
+            cat > "$site_dir/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>MINFLUX Tracking Window Explorer</title>
+            <script>
+              window.location.replace("./start.html" + window.location.search + window.location.hash);
+            </script>
+          </head>
+          <body>
+            <p><a href="./start.html">Open MINFLUX Tracking Window Explorer</a></p>
+          </body>
+          </html>
+          HTML
+          fi
+
+          touch "$site_dir/.nojekyll"
+          echo "path=$site_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ steps.stage.outputs.path }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
